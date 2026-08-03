@@ -30,6 +30,8 @@ jobs:
           - 1.9.58
           - 1.9.63
           - 1.9.66
+          - 1.9.73
+          - 1.9.75
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,7 +42,7 @@ jobs:
           version: ${{ matrix.version }}
 
       - name: Install Cosign
-        uses: sigstore/cosign-installer@main
+        uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
         with:
           # pin to a version that includes TUF support
           cosign-release: 'v2.5.0'
